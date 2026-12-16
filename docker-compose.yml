@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: solid-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - solid_pg_data:/var/lib/postgresql/data
+
+volumes:
+  solid_pg_data:
