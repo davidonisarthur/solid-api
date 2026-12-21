@@ -1,4 +1,12 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
+import { CheckIn } from "./check-in.entity";
 
 @Entity("users")
 export class User {
@@ -16,4 +24,7 @@ export class User {
 
   @CreateDateColumn({ name: "created_at", type: "timestamp" })
   createdAt!: Date;
+
+  @OneToMany(() => CheckIn, (checkIn) => checkIn.user)
+  checkIns!: Relation<CheckIn[]>;
 }

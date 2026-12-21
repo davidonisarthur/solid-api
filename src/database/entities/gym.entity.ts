@@ -1,4 +1,11 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import {
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
+import { CheckIn } from "./check-in.entity";
 
 @Entity("gyms")
 export class Gym {
@@ -19,4 +26,7 @@ export class Gym {
 
   @Column({ type: "decimal", precision: 10, scale: 7 })
   longitude!: string;
+
+  @OneToMany(() => CheckIn, (checkIn) => checkIn.gym)
+  checkIns!: Relation<CheckIn[]>;
 }
