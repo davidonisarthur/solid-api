@@ -13,7 +13,17 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
 
   const { name, email, password } = registerBodySchema.parse(request.body);
 
-  await AppDataSource.getRepository(User).save({ name, email, password });
+  const userRepository = AppDataSource.getRepository(User);
+
+  const userWithSameEmail = await userRepository.existsBy({ email });
+
+  if (userWithSameEmail) {
+    return reply.status(409).send({ message: "E-mail already exists." });
+  }
+
+  const passwordHash = await hash(password, 6);
+
+  await userRepository.save({ name, email, passwordHash });
 
   return reply.status(201).send();
 }
