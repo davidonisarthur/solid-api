@@ -1,6 +1,5 @@
 import { hash } from "bcryptjs";
-import { AppDataSource } from "../database/data-source";
-import { User } from "../database/entities/user.entity";
+import type { UsersRepository } from "../repositories/users-repository";
 
 interface RegisterUseCaseRequest {
   name: string;
@@ -8,20 +7,18 @@ interface RegisterUseCaseRequest {
   password: string;
 }
 
-export async function registerUseCase({
-  name,
-  email,
-  password,
-}: RegisterUseCaseRequest) {
-  const userRepository = AppDataSource.getRepository(User);
+export class RegisterUseCase {
+  constructor(private usersRepository: UsersRepository) {}
 
-  const userWithSameEmail = await userRepository.existsBy({ email });
+  async execute({ name, email, password }: RegisterUseCaseRequest) {
+    const userWithSameEmail = await this.usersRepository.findByEmail(email);
 
-  if (userWithSameEmail) {
-    throw new Error("E-mail already exists!");
+    if (userWithSameEmail) {
+      throw new Error("E-mail already exists!");
+    }
+
+    const passwordHash = await hash(password, 6);
+
+    await this.usersRepository.create({ name, email, passwordHash });
   }
-
-  const passwordHash = await hash(password, 6);
-
-  await userRepository.save({ name, email, passwordHash });
 }
