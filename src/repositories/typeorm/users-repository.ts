@@ -1,6 +1,9 @@
 import { AppDataSource } from "../../database/data-source";
 import { User } from "../../database/entities/user.entity";
-import type { CreateUserData, UsersRepository } from "../users-repository";
+import type {
+  CreateUserData,
+  UsersRepository,
+} from "../users-repository-interfaces";
 
 export class TypeOrmUsersRepository implements UsersRepository {
   private repository = AppDataSource.getRepository(User);
