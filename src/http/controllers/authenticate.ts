@@ -1,7 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { TypeOrmUsersRepository } from "../../repositories/typeorm/users-repository";
-import { AuthenticateUseCase } from "../../use-cases/authenticate";
+import { makeAuthenticateUseCase } from "../../use-cases/factories/make-authenticate-use-case";
 import { InvalidCredentialsError } from "../../use-cases/errors/invalid-credentials-eror";
 
 export async function authenticate(
@@ -16,8 +15,7 @@ export async function authenticate(
   const { email, password } = authenticateBodySchema.parse(request.body);
 
   try {
-    const usersRepository = new TypeOrmUsersRepository();
-    const authenticateUseCase = new AuthenticateUseCase(usersRepository);
+    const authenticateUseCase = makeAuthenticateUseCase();
 
     await authenticateUseCase.execute({ email, password });
   } catch (err) {
