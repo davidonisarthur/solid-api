@@ -1,14 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { hash } from "bcryptjs";
 import { InvalidCredentialsError } from "./errors/invalid-credentials-eror";
 import { InMemoryUsersRepository } from "@/repositories/in-memory/in-memory-users-repository";
 import { AuthenticateUseCase } from "./authenticate";
 
-describe("Register use-case", () => {
-  it("should be able to authenticate", async () => {
-    const userRepository = new InMemoryUsersRepository();
-    const authenticateUseCase = new AuthenticateUseCase(userRepository);
+let userRepository: InMemoryUsersRepository;
+let authenticateUseCase: AuthenticateUseCase;
 
+describe("Authenticate use-case", () => {
+  beforeEach(() => {
+    userRepository = new InMemoryUsersRepository();
+    authenticateUseCase = new AuthenticateUseCase(userRepository);
+  });
+
+  it("should be able to authenticate", async () => {
     await userRepository.create({
       name: "John Doe",
       email: "johndoe@example.com",
@@ -24,9 +29,6 @@ describe("Register use-case", () => {
   });
 
   it("should not be able to authenticate with wrong password", async () => {
-    const userRepository = new InMemoryUsersRepository();
-    const authenticateUseCase = new AuthenticateUseCase(userRepository);
-
     await userRepository.create({
       name: "John Doe",
       email: "johndoe@example.com",
@@ -42,9 +44,6 @@ describe("Register use-case", () => {
   });
 
   it("should not be able to authenticate with wrong email", async () => {
-    const userRepository = new InMemoryUsersRepository();
-    const authenticateUseCase = new AuthenticateUseCase(userRepository);
-
     await expect(() =>
       authenticateUseCase.execute({
         email: "email-errado@example.com",
