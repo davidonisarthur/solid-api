@@ -8,6 +8,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
     "start": "node build/server.js",
     "build": "tsup src --out-dir build"
   },
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
     "tsup": "^9.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
