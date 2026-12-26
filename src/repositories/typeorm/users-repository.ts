@@ -8,6 +8,10 @@ import type {
 export class TypeOrmUsersRepository implements UsersRepository {
   private repository = AppDataSource.getRepository(User);
 
+  async findById(id: string) {
+    return this.repository.findOneBy({ id });
+  }
+
   async findByEmail(email: string) {
     return this.repository.findOneBy({ email });
   }
