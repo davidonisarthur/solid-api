@@ -1,0 +1,34 @@
+import { UsersRepository } from "@/repositories/users-repository-interfaces";
+import { InvalidCredentialsError } from "./errors/invalid-credentials-eror";
+import { compare } from "bcryptjs";
+import { User } from "@/database/entities/user.entity";
+
+interface AuthenticateUseCaseRequest {
+  email: string;
+  password: string;
+}
+
+interface AuthenticateUseCaseResponse {
+  user: User;
+}
+
+export class Authenticate {
+  constructor(private usersRepository: UsersRepository) {}
+
+  async execute({
+    email,
+    password,
+  }: AuthenticateUseCaseRequest): Promise<AuthenticateUseCaseResponse> {
+    const user = await this.usersRepository.findByEmail(email);
+
+    if (!user) throw new InvalidCredentialsError();
+
+    const doesPasswordMatches = await compare(password, user.passwordHash);
+
+    if (!doesPasswordMatches) throw new InvalidCredentialsError();
+
+    return {
+      user,
+    };
+  }
+}
