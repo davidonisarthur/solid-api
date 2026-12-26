@@ -45,6 +45,7 @@ src/
     controllers/         lê a requisição e chama o caso de uso
   use-cases/             regras de negócio
     errors/              erros de domínio
+    factories/           montam os casos de uso com suas dependências
   repositories/
     users-repository-interfaces.ts   contratos
     typeorm/                         implementações com TypeORM
@@ -54,10 +55,12 @@ src/
 
 Fluxo: rota → controller → caso de uso → repositório → banco.
 
-- **Controller:** valida a entrada com Zod, monta as dependências e traduz
-  erros de domínio em status HTTP. Não contém regra de negócio.
+- **Controller:** valida a entrada com Zod, obtém o caso de uso pela factory
+  e traduz erros de domínio em status HTTP. Não contém regra de negócio.
 - **Caso de uso:** classe com um método `execute`. Recebe os repositórios pelo
   construtor e depende das interfaces, nunca das implementações.
+- **Factory:** `make<Nome>UseCase`, em `use-cases/factories/`. Instancia os
+  repositórios concretos e devolve o caso de uso pronto.
 - **Repositório:** único lugar que acessa o TypeORM.
 - **Erros:** um arquivo por erro em `use-cases/errors/`, estendendo `Error`.
 
