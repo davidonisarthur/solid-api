@@ -17,6 +17,13 @@ export class InMemoryCheckInsRepository implements CheckInsRepository {
     );
   }
 
+  async findManyByUserId(userId: string, page: number) {
+    return this.checkIns
+      .filter((checkIn) => checkIn.userId === userId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .slice((page - 1) * 20, page * 20);
+  }
+
   async create(data: CreateCheckInData) {
     // As relações (user, gym) não são carregadas em memória
     const checkIn = {
