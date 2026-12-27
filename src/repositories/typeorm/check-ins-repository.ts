@@ -17,6 +17,15 @@ export class TypeOrmCheckInsRepository implements CheckInsRepository {
     });
   }
 
+  async findManyByUserId(userId: string, page: number) {
+    return this.repository.find({
+      where: { userId },
+      order: { createdAt: "DESC" },
+      skip: (page - 1) * 20,
+      take: 20,
+    });
+  }
+
   async create(data: CreateCheckInData) {
     return this.repository.save(data);
   }
