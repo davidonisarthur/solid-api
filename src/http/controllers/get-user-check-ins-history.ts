@@ -6,17 +6,12 @@ export async function getUserCheckInsHistory(
   request: FastifyRequest,
   reply: FastifyReply,
 ) {
-  // TODO: obter o userId do JWT quando a autenticação existir
-  const historyParamsSchema = z.object({
-    userId: z.uuid(),
-  });
-
   const historyQuerySchema = z.object({
     page: z.coerce.number().int().min(1).default(1),
   });
 
-  const { userId } = historyParamsSchema.parse(request.params);
   const { page } = historyQuerySchema.parse(request.query);
+  const userId = request.user.sub;
 
   const getUserCheckInsHistoryUseCase = makeGetUserCheckInsHistoryUseCase();
 
