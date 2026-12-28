@@ -29,4 +29,4 @@ GymPass style app.
 - [ x ] A senha do usuário precisa estar criptografa;
 - [ x ] Os dados da aplicacao precisam estar num DB PostgreSQL;
 - [ ] Todas listas de dados precisam estar paginadas com 20 listas por página;
-- [ ] O usuário deve ser identificado por um JWT (Jason Web Token);
+- [ x ] O usuário deve ser identificado por um JWT (Jason Web Token);
