@@ -10,15 +10,14 @@ export async function checkIn(request: FastifyRequest, reply: FastifyReply) {
     gymId: z.uuid(),
   });
 
-  // TODO: obter o userId do JWT quando a autenticação existir
   const checkInBodySchema = z.object({
-    userId: z.uuid(),
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
   });
 
   const { gymId } = checkInParamsSchema.parse(request.params);
-  const { userId, latitude, longitude } = checkInBodySchema.parse(request.body);
+  const { latitude, longitude } = checkInBodySchema.parse(request.body);
+  const userId = request.user.sub;
 
   try {
     const checkInUseCase = makeCheckInUseCase();
