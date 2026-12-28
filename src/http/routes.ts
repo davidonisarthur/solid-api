@@ -11,5 +11,9 @@ export async function appRoutes(app: FastifyInstance) {
   app.post("/sessions", authenticate);
   app.post("/gyms", createGym);
   app.post("/gyms/:gymId/check-ins", { onRequest: [verifyJwt] }, checkIn);
-  app.get("/users/:userId/check-ins", getUserCheckInsHistory);
+  app.get(
+    "/check-ins/history",
+    { onRequest: [verifyJwt] },
+    getUserCheckInsHistory,
+  );
 }
