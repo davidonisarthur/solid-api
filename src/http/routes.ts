@@ -2,6 +2,7 @@ import { FastifyInstance } from "fastify";
 import { authenticate } from "./controllers/authenticate";
 import { checkIn } from "./controllers/check-in";
 import { createGym } from "./controllers/create-gym";
+import { fetchNearbyGyms } from "./controllers/fetch-nearby-gyms";
 import { getUserCheckInsHistory } from "./controllers/get-user-check-ins-history";
 import { getUserMetrics } from "./controllers/get-user-metrics";
 import { register } from "./controllers/register";
@@ -12,6 +13,7 @@ export async function appRoutes(app: FastifyInstance) {
   app.post("/users", register);
   app.post("/sessions", authenticate);
   app.post("/gyms", createGym);
+  app.get("/gyms/nearby", { onRequest: [verifyJwt] }, fetchNearbyGyms);
   app.get("/gyms/search", { onRequest: [verifyJwt] }, searchGyms);
   app.post("/gyms/:gymId/check-ins", { onRequest: [verifyJwt] }, checkIn);
   app.get(
