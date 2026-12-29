@@ -22,10 +22,20 @@ GymPass style app.
 - [ x ] O usuário não pode fazer check-in se não estiver perto (100m) da academia;
 - [ x ] O check-in só pode ser validado até 20 minutos após criado;
 - [ ] O check-in só pode ser validado por administradores;
-- [ ] A academia só pode ser cadastrada por administradores;
+- [ x ] A academia só pode ser cadastrada por administradores;
 
 ## RNFs (Requisitos não-funcionais)
 
 - [ x ] A senha do usuário precisa estar criptografa;
 - [ x ] Os dados da aplicacao precisam estar num DB PostgreSQL;
 - [ x ] O usuário deve ser identificado por um JWT (Jason Web Token);
+
+## Administradores
+
+Todo usuário é cadastrado como `MEMBER`. Para promover alguém a administrador:
+
+```sql
+UPDATE users SET role = 'ADMIN' WHERE email = 'voce@example.com';
+```
+
+Depois, autentique-se de novo: o papel vai dentro do JWT.
