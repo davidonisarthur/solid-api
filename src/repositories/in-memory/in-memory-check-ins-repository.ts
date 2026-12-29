@@ -24,6 +24,10 @@ export class InMemoryCheckInsRepository implements CheckInsRepository {
       .slice((page - 1) * 20, page * 20);
   }
 
+  async countByUserId(userId: string) {
+    return this.checkIns.filter((checkIn) => checkIn.userId === userId).length;
+  }
+
   async create(data: CreateCheckInData) {
     // As relações (user, gym) não são carregadas em memória
     const checkIn = {

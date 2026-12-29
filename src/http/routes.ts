@@ -3,6 +3,7 @@ import { authenticate } from "./controllers/authenticate";
 import { checkIn } from "./controllers/check-in";
 import { createGym } from "./controllers/create-gym";
 import { getUserCheckInsHistory } from "./controllers/get-user-check-ins-history";
+import { getUserMetrics } from "./controllers/get-user-metrics";
 import { register } from "./controllers/register";
 import { verifyJwt } from "./middlewares/verify-jwt";
 
@@ -16,4 +17,5 @@ export async function appRoutes(app: FastifyInstance) {
     { onRequest: [verifyJwt] },
     getUserCheckInsHistory,
   );
+  app.get("/check-ins/metrics", { onRequest: [verifyJwt] }, getUserMetrics);
 }
