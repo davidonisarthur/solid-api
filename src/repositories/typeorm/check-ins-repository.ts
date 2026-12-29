@@ -26,6 +26,10 @@ export class TypeOrmCheckInsRepository implements CheckInsRepository {
     });
   }
 
+  async countByUserId(userId: string) {
+    return this.repository.countBy({ userId });
+  }
+
   async create(data: CreateCheckInData) {
     return this.repository.save(data);
   }
