@@ -10,6 +10,10 @@ import type {
 export class TypeOrmCheckInsRepository implements CheckInsRepository {
   private repository = AppDataSource.getRepository(CheckIn);
 
+  async findById(id: string) {
+    return this.repository.findOneBy({ id });
+  }
+
   async findByUserIdOnDate(userId: string, date: Date) {
     return this.repository.findOneBy({
       userId,
@@ -28,6 +32,10 @@ export class TypeOrmCheckInsRepository implements CheckInsRepository {
 
   async countByUserId(userId: string) {
     return this.repository.countBy({ userId });
+  }
+
+  async save(checkIn: CheckIn) {
+    return this.repository.save(checkIn);
   }
 
   async create(data: CreateCheckInData) {

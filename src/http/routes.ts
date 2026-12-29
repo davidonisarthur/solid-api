@@ -7,6 +7,7 @@ import { getUserCheckInsHistory } from "./controllers/get-user-check-ins-history
 import { getUserMetrics } from "./controllers/get-user-metrics";
 import { register } from "./controllers/register";
 import { searchGyms } from "./controllers/search-gyms";
+import { validateCheckIn } from "./controllers/validate-check-in";
 import { verifyJwt } from "./middlewares/verify-jwt";
 
 export async function appRoutes(app: FastifyInstance) {
@@ -22,4 +23,9 @@ export async function appRoutes(app: FastifyInstance) {
     getUserCheckInsHistory,
   );
   app.get("/check-ins/metrics", { onRequest: [verifyJwt] }, getUserMetrics);
+  app.patch(
+    "/check-ins/:checkInId/validate",
+    { onRequest: [verifyJwt] },
+    validateCheckIn,
+  );
 }
