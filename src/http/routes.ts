@@ -31,7 +31,7 @@ export async function appRoutes(app: FastifyInstance) {
   app.get("/check-ins/metrics", { onRequest: [verifyJwt] }, getUserMetrics);
   app.patch(
     "/check-ins/:checkInId/validate",
-    { onRequest: [verifyJwt] },
+    { onRequest: [verifyJwt, verifyUserRole(UserRole.ADMIN)] },
     validateCheckIn,
   );
 }
