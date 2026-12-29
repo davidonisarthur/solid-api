@@ -12,6 +12,13 @@ export class InMemoryGymsRepository implements GymsRepository {
     return this.gyms.find((gym) => gym.id === id) ?? null;
   }
 
+  async searchMany(query: string, page: number) {
+    return this.gyms
+      .filter((gym) => gym.title.toLowerCase().includes(query.toLowerCase()))
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .slice((page - 1) * 20, page * 20);
+  }
+
   async create(data: CreateGymData) {
     const gym: Gym = {
       id: crypto.randomUUID(),
