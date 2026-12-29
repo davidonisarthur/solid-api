@@ -8,6 +8,11 @@ import {
 } from "typeorm";
 import { CheckIn } from "./check-in.entity";
 
+export enum UserRole {
+  ADMIN = "ADMIN",
+  MEMBER = "MEMBER",
+}
+
 @Entity("users")
 export class User {
   @PrimaryGeneratedColumn("uuid")
@@ -21,6 +26,9 @@ export class User {
 
   @Column({ name: "password_hash", type: "text" })
   passwordHash!: string;
+
+  @Column({ type: "enum", enum: UserRole, default: UserRole.MEMBER })
+  role!: UserRole;
 
   @CreateDateColumn({ name: "created_at", type: "timestamp" })
   createdAt!: Date;

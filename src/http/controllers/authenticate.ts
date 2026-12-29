@@ -20,7 +20,7 @@ export async function authenticate(
     const { user } = await authenticateUseCase.execute({ email, password });
 
     const token = await reply.jwtSign(
-      { sub: user.id },
+      { sub: user.id, role: user.role },
       { sign: { expiresIn: "1d" } },
     );
 
