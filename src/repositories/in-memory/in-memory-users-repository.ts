@@ -1,4 +1,4 @@
-import type { User } from "@/database/entities/user.entity";
+import { UserRole, type User } from "@/database/entities/user.entity";
 import type {
   CreateUserData,
   UsersRepository,
@@ -19,6 +19,7 @@ export class InMemoryUsersRepository implements UsersRepository {
     const user: User = {
       id: crypto.randomUUID(),
       ...data,
+      role: UserRole.MEMBER,
       createdAt: new Date(),
       checkIns: [],
     };

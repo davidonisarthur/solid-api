@@ -1,4 +1,5 @@
 import { FastifyInstance } from "fastify";
+import { UserRole } from "../database/entities/user.entity";
 import { authenticate } from "./controllers/authenticate";
 import { checkIn } from "./controllers/check-in";
 import { createGym } from "./controllers/create-gym";
@@ -9,11 +10,16 @@ import { register } from "./controllers/register";
 import { searchGyms } from "./controllers/search-gyms";
 import { validateCheckIn } from "./controllers/validate-check-in";
 import { verifyJwt } from "./middlewares/verify-jwt";
+import { verifyUserRole } from "./middlewares/verify-user-role";
 
 export async function appRoutes(app: FastifyInstance) {
   app.post("/users", register);
   app.post("/sessions", authenticate);
-  app.post("/gyms", createGym);
+  app.post(
+    "/gyms",
+    { onRequest: [verifyJwt, verifyUserRole(UserRole.ADMIN)] },
+    createGym,
+  );
   app.get("/gyms/nearby", { onRequest: [verifyJwt] }, fetchNearbyGyms);
   app.get("/gyms/search", { onRequest: [verifyJwt] }, searchGyms);
   app.post("/gyms/:gymId/check-ins", { onRequest: [verifyJwt] }, checkIn);
