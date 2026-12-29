@@ -7,8 +7,10 @@ export interface CreateCheckInData {
 }
 
 export interface CheckInsRepository {
+  findById(id: string): Promise<CheckIn | null>;
   findByUserIdOnDate(userId: string, date: Date): Promise<CheckIn | null>;
   findManyByUserId(userId: string, page: number): Promise<CheckIn[]>;
   countByUserId(userId: string): Promise<number>;
+  save(checkIn: CheckIn): Promise<CheckIn>;
   create(data: CreateCheckInData): Promise<CheckIn>;
 }
