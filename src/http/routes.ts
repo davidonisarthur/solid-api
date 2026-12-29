@@ -5,12 +5,14 @@ import { createGym } from "./controllers/create-gym";
 import { getUserCheckInsHistory } from "./controllers/get-user-check-ins-history";
 import { getUserMetrics } from "./controllers/get-user-metrics";
 import { register } from "./controllers/register";
+import { searchGyms } from "./controllers/search-gyms";
 import { verifyJwt } from "./middlewares/verify-jwt";
 
 export async function appRoutes(app: FastifyInstance) {
   app.post("/users", register);
   app.post("/sessions", authenticate);
   app.post("/gyms", createGym);
+  app.get("/gyms/search", { onRequest: [verifyJwt] }, searchGyms);
   app.post("/gyms/:gymId/check-ins", { onRequest: [verifyJwt] }, checkIn);
   app.get(
     "/check-ins/history",

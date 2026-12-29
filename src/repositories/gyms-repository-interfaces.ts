@@ -10,5 +10,6 @@ export interface CreateGymData {
 
 export interface GymsRepository {
   findById(id: string): Promise<Gym | null>;
+  searchMany(query: string, page: number): Promise<Gym[]>;
   create(data: CreateGymData): Promise<Gym>;
 }
